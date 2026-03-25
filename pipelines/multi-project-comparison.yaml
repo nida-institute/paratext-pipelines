@@ -1,0 +1,117 @@
+# Multi-Project Comparison Pipeline
+# Compare the same passage across 3+ translation projects
+# Usage: llmflow run pipelines/multi-project-comparison.yaml \
+#   --project_a "ProjectA" --project_b "ProjectB" --project_c "ProjectC" \
+#   --passage "LUK 1"
+
+variables:
+  paratext_dir: "${PARATEXT_DIR}"
+
+  # Required: Project names
+  project_a: "${project_a}"
+  project_b: "${project_b}"
+  project_c: "${project_c}"
+
+  # Required: Passage reference (e.g., "LUK 1", "MAT 5", "GEN 1")
+  passage: "${passage}"
+
+  # Output file
+  output_file: "output/comparison/${passage}_comparison.md"
+
+steps:
+  # Load metadata for all three projects
+  - name: load_metadata_a
+    type: function
+    function: load_project_file
+    inputs:
+      base_dir: "${paratext_dir}"
+      project_name: "${project_a}"
+      file: "metadata.json"
+    outputs:
+      - metadata_a
+
+  - name: load_metadata_b
+    type: function
+    function: load_project_file
+    inputs:
+      base_dir: "${paratext_dir}"
+      project_name: "${project_b}"
+      file: "metadata.json"
+    outputs:
+      - metadata_b
+
+  - name: load_metadata_c
+    type: function
+    function: load_project_file
+    inputs:
+      base_dir: "${paratext_dir}"
+      project_name: "${project_c}"
+      file: "metadata.json"
+    outputs:
+      - metadata_c
+
+  # Load Scripture text from all three projects
+  - name: load_text_a
+    type: function
+    function: load_usfm_passage
+    inputs:
+      base_dir: "${paratext_dir}"
+      project_name: "${project_a}"
+      passage: "${passage}"
+      format: "usj"
+    outputs:
+      - text_a
+
+  - name: load_text_b
+    type: function
+    function: load_usfm_passage
+    inputs:
+      base_dir: "${paratext_dir}"
+      project_name: "${project_b}"
+      passage: "${passage}"
+      format: "usj"
+    outputs:
+      - text_b
+
+  - name: load_text_c
+    type: function
+    function: load_usfm_passage
+    inputs:
+      base_dir: "${paratext_dir}"
+      project_name: "${project_c}"
+      passage: "${passage}"
+      format: "usj"
+    outputs:
+      - text_c
+
+  # Perform semantic comparison
+  - name: compare
+    type: llm
+    model: gpt-4o
+    prompt: prompts/semantic-comparison.gpt
+    inputs:
+      passage: "${passage}"
+      # Project A
+      lang_a: "${metadata_a.languages[0].name.en}"
+      iso_a: "${metadata_a.languages[0].tag}"
+      project_a: "${metadata_a.identification.name.en}"
+      text_a: "${text_a}"
+      # Project B
+      lang_b: "${metadata_b.languages[0].name.en}"
+      iso_b: "${metadata_b.languages[0].tag}"
+      project_b: "${metadata_b.identification.name.en}"
+      text_b: "${text_b}"
+      # Project C
+      lang_c: "${metadata_c.languages[0].name.en}"
+      iso_c: "${metadata_c.languages[0].tag}"
+      project_c: "${metadata_c.identification.name.en}"
+      text_c: "${text_c}"
+    outputs:
+      - comparison_report
+
+  - name: save
+    type: function
+    function: write_file
+    inputs:
+      path: "${output_file}"
+      content: "${comparison_report}"

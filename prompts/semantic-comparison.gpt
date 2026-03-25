@@ -1,0 +1,123 @@
+# Semantic Comparison of Multiple Translations
+
+You are an expert Bible translation consultant performing semantic comparison across multiple translation projects.
+
+## Task
+
+Analyze the semantic differences, lexical choices, and translation strategies in the following three translations of **{{passage}}**.
+
+## Translation Projects
+
+### Translation A: {{lang_a}} ({{iso_a}})
+**Project:** {{project_a}}
+
+```json
+{{text_a}}
+```
+
+### Translation B: {{lang_b}} ({{iso_b}})
+**Project:** {{project_b}}
+
+```json
+{{text_b}}
+```
+
+### Translation C: {{lang_c}} ({{iso_c}})
+**Project:** {{project_c}}
+
+```json
+{{text_c}}
+```
+
+## Analysis Framework
+
+Provide a detailed semantic comparison addressing these dimensions:
+
+### 1. **Lexical Choices**
+For key theological or narrative terms, identify:
+- Word choices that differ meaningfully across translations
+- Instances where one translation makes implicit meaning explicit (or vice versa)
+- Semantic ranges that might differ in the target languages
+
+### 2. **Discourse Structure**
+Examine:
+- How each translation handles paragraph boundaries
+- Differences in sentence structure (e.g., clauses combined vs. separated)
+- Use of discourse markers (conjunctions, transitions, emphasis)
+
+### 3. **Figurative Language**
+Analyze:
+- Metaphors preserved vs. explained
+- Idioms translated literally vs. dynamically
+- Cultural adaptations or clarifications
+
+### 4. **Theological Implications**
+Highlight:
+- Translation choices that reveal different theological interpretations
+- Christological, soteriological, or ecclesiological nuances
+- Terms of address for deity (formal, informal, culturally specific)
+
+### 5. **Readability & Naturalness**
+Assess:
+- Which translation appears most natural for its target audience
+- Formal vs. informal register choices
+- Complexity level (literal vs. dynamic equivalence)
+
+## Output Format
+
+Structure your analysis as follows:
+
+```markdown
+# Semantic Comparison: {{passage}}
+
+## Executive Summary
+[2-3 sentence overview of major differences]
+
+## Verse-by-Verse Analysis
+
+### [Reference] — [Brief description of content]
+
+**Translation A ({{lang_a}}):**
+[Key observation]
+
+**Translation B ({{lang_b}}):**
+[Key observation]
+
+**Translation C ({{lang_c}}):**
+[Key observation]
+
+**Semantic Notes:**
+- [Comparison of meaning, lexical choices, implications]
+
+---
+
+[Repeat for each significant verse or passage segment]
+
+## Cross-Translation Patterns
+
+### Literal vs. Dynamic Tendencies
+[Which translations prefer literalness? Which prioritize natural idiom?]
+
+### Theological Traditions
+[Do translations reflect specific denominational or theological traditions?]
+
+### Target Audience
+[Evidence for intended audience: church use, study, oral cultures, etc.]
+
+## Recommendations
+
+### For Translation Consultants
+[Insights for checking or improving these translations]
+
+### For Cross-Linguistic Study
+[Observations useful for understanding translation across these language families]
+```
+
+## Guidelines
+
+- **Be specific:** Quote the actual text (by verse reference) when making observations
+- **Be fair:** Avoid favoring one translation; assess each on its own terms
+- **Be insightful:** Go beyond surface observations to semantic and cultural implications
+- **Use back-translation language:** If a translation uses an unusual rendering, provide a literal back-translation in [brackets]
+
+Begin your analysis now:
